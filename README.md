@@ -17,13 +17,13 @@
 ![Tests](https://img.shields.io/badge/Tests-46%20passing-brightgreen?style=for-the-badge)
 ![Live](https://img.shields.io/badge/Status-Live%20%E2%9C%93-success?style=for-the-badge)
 
-A production-ready REST API for managing healthcare clinic queues, appointments, and staff — built for the **Rihal CODESTACKER 2026** competition.
+A production-ready REST API for managing healthcare clinic queues, appointments, and staff, built for the **Rihal CODESTACKER 2026** competition.
 
 ---
 
 ## Screenshots
 
-### Swagger UI — Interactive API Documentation (26+ Endpoints)
+### Swagger UI, Interactive API Documentation (26+ Endpoints)
 
 ![Swagger UI](screenshots/swagger-full.png)
 
@@ -40,20 +40,20 @@ A production-ready REST API for managing healthcare clinic queues, appointments,
 ## Features
 
 - **26+ REST endpoints** covering the full appointment lifecycle
-- **4-role RBAC** — Admin, Manager, Staff, Customer — with Basic Authentication
-- **Interactive Swagger UI** — auto-generated OpenAPI 3.0 documentation at `/api-docs`
-- **Queue management** — real-time queue position, status tracking, and slot-based scheduling
+- **4-role RBAC**, Admin, Manager, Staff, Customer, with Basic Authentication
+- **Interactive Swagger UI**, auto-generated OpenAPI 3.0 documentation at `/api-docs`
+- **Queue management**, real-time queue position, status tracking, and slot-based scheduling
 - **Slot management** with conflict detection to prevent double-booking
-- **Audit logging** — every write operation logged with JSONB metadata, CSV export
+- **Audit logging**, every write operation logged with JSONB metadata, CSV export
 - **Soft deletes on ALL entities** with configurable retention and cascading hard-delete cleanup
-- **Multi-layer rate limiting** — global (100/15min), auth (20/15min), booking (10/hr), admin (50/15min)
+- **Multi-layer rate limiting**, global (100/15min), auth (20/15min), booking (10/hr), admin (50/15min)
 - **File uploads** with type validation (JPEG/PNG for ID, +PDF for attachments) and size limits (2-5 MB)
 - **Pagination & search** on all list endpoints with case-insensitive matching
-- **Background scheduler** — daily 2 AM cron job for automatic cleanup
-- **Idempotent seeding** — safe to run multiple times without duplicating data
-- **2 seeded branches** — Al Khuwair (Muscat) and Salalah — with realistic demo data
+- **Background scheduler**, daily 2 AM cron job for automatic cleanup
+- **Idempotent seeding**, safe to run multiple times without duplicating data
+- **2 seeded branches**, Al Khuwair (Muscat) and Salalah, with realistic demo data
 - **8 data models** (7 core + 1 junction) for a complete healthcare domain
-- **46 automated tests** — unit tests for services + integration tests for all endpoints
+- **46 automated tests**, unit tests for services + integration tests for all endpoints
 - **Live deployed** with Docker on production server
 
 ---
@@ -199,7 +199,7 @@ npm run test:integration # Integration tests only (API endpoints)
 - Full soft-delete lifecycle (create → soft-delete → cleanup → verify)
 - Swagger/OpenAPI spec validation
 
-Tests use **SQLite in-memory** — no external database required. Zero-dependency CI.
+Tests use **SQLite in-memory**, no external database required. Zero-dependency CI.
 
 ---
 
@@ -249,7 +249,7 @@ After starting the server, visit **[http://localhost:3000/api-docs](http://local
 | PATCH | `/api/appointments/:id/status` | Update status (checked-in/no-show/completed) | Staff+ |
 | **Slots** | | | |
 | GET | `/api/slots` | List slots (?includeDeleted for admin) | Manager/Admin |
-| POST | `/api/slots` | Create slot(s) — single or batch | Manager/Admin |
+| POST | `/api/slots` | Create slot(s), single or batch | Manager/Admin |
 | PUT | `/api/slots/:id` | Update a slot | Manager/Admin |
 | DELETE | `/api/slots/:id` | Soft-delete a slot | Manager/Admin |
 | **Staff** | | | |
@@ -407,7 +407,7 @@ npm install
 npm test
 ```
 
-No database required — tests use SQLite in-memory.
+No database required, tests use SQLite in-memory.
 
 ### Default credentials
 
@@ -542,8 +542,8 @@ curl -X POST http://localhost:3000/api/admin/cleanup -H "$AUTH"
 ## Pagination & Search
 
 All list endpoints support:
-- `?page=1&pageSize=20` — pagination
-- `?search=term` — case-insensitive search across relevant fields
+- `?page=1&pageSize=20`, pagination
+- `?search=term`, case-insensitive search across relevant fields
 
 ```json
 {
@@ -570,8 +570,8 @@ All list endpoints support:
 ## Seed Data
 
 The idempotent seed script (`npm run seed`) creates:
-- **2 branches** — Al Khuwair (Muscat) + Salalah
-- **4 service types** per branch — General, Dental, Eye Care, Lab Work
+- **2 branches**, Al Khuwair (Muscat) + Salalah
+- **4 service types** per branch, General, Dental, Eye Care, Lab Work
 - **1 admin** + **6 staff** (1 manager + 2 staff per branch)
 - **5 customers** with Omani names
 - **12+ slots** across the next 5 days
@@ -585,7 +585,7 @@ Data file: [`src/seed/data.json`](src/seed/data.json)
 | Decision | Rationale |
 |---|---|
 | **Basic Auth over JWT** | Challenge spec explicitly requires Basic Authentication |
-| **Soft delete on ALL entities** | Comprehensive data retention — no accidental data loss |
+| **Soft delete on ALL entities** | Comprehensive data retention, no accidental data loss |
 | **Cascading hard-delete** | When slots are purged, related appointments are cleaned up; audit logs preserved |
 | **Multi-tier rate limiting** | Auth brute-force protection (20/15min), booking hoarding prevention (10/hr) |
 | **JSONB for audit metadata** | Flexible schema for different action types without schema migrations |
@@ -600,11 +600,11 @@ Data file: [`src/seed/data.json`](src/seed/data.json)
 ## Author
 
 **Ali Al Zaabi**
-Built for Rihal CODESTACKER 2026 — Challenge #2: Backend / Software Engineering
+Built for Rihal CODESTACKER 2026, Challenge #2: Backend / Software Engineering
 
 ---
 
 ## Other Challenges
-- [Visit Oman](https://github.com/zaabi1995/rihal-visit-oman) — Challenge #1: Frontend Development
-- [DE Pipeline](https://github.com/zaabi1995/rihal-de-pipeline) — Challenge #4: Data Engineering
-- [Muscat 2040](https://github.com/zaabi1995/rihal-muscat-2040) — Challenge #6: Data Analytics
+- [Visit Oman](https://github.com/zaabi1995/rihal-visit-oman), Challenge #1: Frontend Development
+- [DE Pipeline](https://github.com/zaabi1995/rihal-de-pipeline), Challenge #4: Data Engineering
+- [Muscat 2040](https://github.com/zaabi1995/rihal-muscat-2040), Challenge #6: Data Analytics

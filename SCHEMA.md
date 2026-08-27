@@ -86,9 +86,9 @@ Central entity representing clinic locations.
 | Column | Type | Nullable | Default | Constraints |
 |--------|------|----------|---------|-------------|
 | id | UUID | No | `gen_random_uuid()` | **PRIMARY KEY** |
-| name | VARCHAR(255) | No | — | Required |
-| location | VARCHAR(255) | No | — | Required |
-| phone | VARCHAR(255) | Yes | `NULL` | — |
+| name | VARCHAR(255) | No |, | Required |
+| location | VARCHAR(255) | No |, | Required |
+| phone | VARCHAR(255) | Yes | `NULL` |, |
 | createdAt | TIMESTAMP | No | `NOW()` | Auto-managed |
 | updatedAt | TIMESTAMP | No | `NOW()` | Auto-managed |
 
@@ -99,11 +99,11 @@ Services offered at each branch (e.g., General Checkup, Dental Cleaning).
 | Column | Type | Nullable | Default | Constraints |
 |--------|------|----------|---------|-------------|
 | id | UUID | No | `gen_random_uuid()` | **PRIMARY KEY** |
-| name | VARCHAR(255) | No | — | Required |
-| description | TEXT | Yes | `NULL` | — |
-| durationMinutes | INTEGER | No | `30` | — |
+| name | VARCHAR(255) | No |, | Required |
+| description | TEXT | Yes | `NULL` |, |
+| durationMinutes | INTEGER | No | `30` |, |
 | price | DECIMAL(10,3) | Yes | `0` | OMR (3 decimals) |
-| branchId | UUID | No | — | **FK → branches.id** |
+| branchId | UUID | No |, | **FK → branches.id** |
 | createdAt | TIMESTAMP | No | `NOW()` | Auto-managed |
 | updatedAt | TIMESTAMP | No | `NOW()` | Auto-managed |
 
@@ -114,10 +114,10 @@ Staff members with role-based access control.
 | Column | Type | Nullable | Default | Constraints |
 |--------|------|----------|---------|-------------|
 | id | UUID | No | `gen_random_uuid()` | **PRIMARY KEY** |
-| name | VARCHAR(255) | No | — | Required |
-| email | VARCHAR(255) | No | — | **UNIQUE**, Required |
-| password | VARCHAR(255) | No | — | Hashed (bcrypt) |
-| role | ENUM('admin','manager','staff') | No | `'staff'` | — |
+| name | VARCHAR(255) | No |, | Required |
+| email | VARCHAR(255) | No |, | **UNIQUE**, Required |
+| password | VARCHAR(255) | No |, | Hashed (bcrypt) |
+| role | ENUM('admin','manager','staff') | No | `'staff'` |, |
 | branchId | UUID | Yes | `NULL` | **FK → branches.id** (NULL for admins) |
 | createdAt | TIMESTAMP | No | `NOW()` | Auto-managed |
 | updatedAt | TIMESTAMP | No | `NOW()` | Auto-managed |
@@ -129,11 +129,11 @@ Registered patients/clients.
 | Column | Type | Nullable | Default | Constraints |
 |--------|------|----------|---------|-------------|
 | id | UUID | No | `gen_random_uuid()` | **PRIMARY KEY** |
-| name | VARCHAR(255) | No | — | Required |
-| email | VARCHAR(255) | No | — | **UNIQUE**, Required |
-| password | VARCHAR(255) | No | — | Hashed (bcrypt) |
-| phone | VARCHAR(255) | Yes | `NULL` | — |
-| idImage | VARCHAR(255) | No | — | File path to uploaded ID |
+| name | VARCHAR(255) | No |, | Required |
+| email | VARCHAR(255) | No |, | **UNIQUE**, Required |
+| password | VARCHAR(255) | No |, | Hashed (bcrypt) |
+| phone | VARCHAR(255) | Yes | `NULL` |, |
+| idImage | VARCHAR(255) | No |, | File path to uploaded ID |
 | createdAt | TIMESTAMP | No | `NOW()` | Auto-managed |
 | updatedAt | TIMESTAMP | No | `NOW()` | Auto-managed |
 
@@ -144,13 +144,13 @@ Available time slots for booking. Supports soft deletes with configurable retent
 | Column | Type | Nullable | Default | Constraints |
 |--------|------|----------|---------|-------------|
 | id | UUID | No | `gen_random_uuid()` | **PRIMARY KEY** |
-| branchId | UUID | No | — | **FK → branches.id** |
-| serviceTypeId | UUID | No | — | **FK → service_types.id** |
+| branchId | UUID | No |, | **FK → branches.id** |
+| serviceTypeId | UUID | No |, | **FK → service_types.id** |
 | staffId | UUID | Yes | `NULL` | **FK → staff.id** |
-| date | DATEONLY | No | — | `YYYY-MM-DD` |
-| startTime | TIME | No | — | `HH:MM:SS` |
-| endTime | TIME | No | — | `HH:MM:SS` |
-| isBooked | BOOLEAN | No | `false` | — |
+| date | DATEONLY | No |, | `YYYY-MM-DD` |
+| startTime | TIME | No |, | `HH:MM:SS` |
+| endTime | TIME | No |, | `HH:MM:SS` |
+| isBooked | BOOLEAN | No | `false` |, |
 | deletedAt | TIMESTAMP | Yes | `NULL` | Soft delete marker |
 | createdAt | TIMESTAMP | No | `NOW()` | Auto-managed |
 | updatedAt | TIMESTAMP | No | `NOW()` | Auto-managed |
@@ -164,13 +164,13 @@ Booked appointments linking customers to slots.
 | Column | Type | Nullable | Default | Constraints |
 |--------|------|----------|---------|-------------|
 | id | UUID | No | `gen_random_uuid()` | **PRIMARY KEY** |
-| customerId | UUID | No | — | **FK → customers.id** |
-| slotId | UUID | No | — | **FK → slots.id**, UNIQUE |
-| branchId | UUID | No | — | **FK → branches.id** |
-| serviceTypeId | UUID | No | — | **FK → service_types.id** |
+| customerId | UUID | No |, | **FK → customers.id** |
+| slotId | UUID | No |, | **FK → slots.id**, UNIQUE |
+| branchId | UUID | No |, | **FK → branches.id** |
+| serviceTypeId | UUID | No |, | **FK → service_types.id** |
 | staffId | UUID | Yes | `NULL` | **FK → staff.id** |
-| status | ENUM('booked','checked-in','no-show','completed','cancelled') | No | `'booked'` | — |
-| notes | TEXT | Yes | `NULL` | — |
+| status | ENUM('booked','checked-in','no-show','completed','cancelled') | No | `'booked'` |, |
+| notes | TEXT | Yes | `NULL` |, |
 | attachment | VARCHAR(255) | Yes | `NULL` | File path |
 | createdAt | TIMESTAMP | No | `NOW()` | Auto-managed |
 | updatedAt | TIMESTAMP | No | `NOW()` | Auto-managed |
@@ -182,8 +182,8 @@ Many-to-many relationship between staff and service types.
 | Column | Type | Nullable | Default | Constraints |
 |--------|------|----------|---------|-------------|
 | id | UUID | No | `gen_random_uuid()` | **PRIMARY KEY** |
-| staffId | UUID | No | — | **FK → staff.id** |
-| serviceTypeId | UUID | No | — | **FK → service_types.id** |
+| staffId | UUID | No |, | **FK → staff.id** |
+| serviceTypeId | UUID | No |, | **FK → service_types.id** |
 | createdAt | TIMESTAMP | No | `NOW()` | Auto-managed |
 | updatedAt | TIMESTAMP | No | `NOW()` | Auto-managed |
 
@@ -194,11 +194,11 @@ Immutable audit trail for all write operations.
 | Column | Type | Nullable | Default | Constraints |
 |--------|------|----------|---------|-------------|
 | id | UUID | No | `gen_random_uuid()` | **PRIMARY KEY** |
-| action | VARCHAR(255) | No | — | e.g., `appointment.create` |
-| actorId | UUID | No | — | User who performed action |
-| actorRole | VARCHAR(255) | No | — | e.g., `admin`, `customer` |
-| targetType | VARCHAR(255) | No | — | e.g., `appointment`, `slot` |
-| targetId | UUID | No | — | ID of affected entity |
+| action | VARCHAR(255) | No |, | e.g., `appointment.create` |
+| actorId | UUID | No |, | User who performed action |
+| actorRole | VARCHAR(255) | No |, | e.g., `admin`, `customer` |
+| targetType | VARCHAR(255) | No |, | e.g., `appointment`, `slot` |
+| targetId | UUID | No |, | ID of affected entity |
 | branchId | UUID | Yes | `NULL` | Branch scope for filtering |
 | metadata | JSONB | No | `{}` | Additional context |
 | createdAt | TIMESTAMP | No | `NOW()` | Immutable (no updatedAt) |
@@ -221,9 +221,9 @@ Immutable audit trail for all write operations.
 
 ## Indexes
 
-- `staff.email` — UNIQUE
-- `customers.email` — UNIQUE
-- `appointments.slotId` — UNIQUE (one appointment per slot)
+- `staff.email`, UNIQUE
+- `customers.email`, UNIQUE
+- `appointments.slotId`, UNIQUE (one appointment per slot)
 - All foreign keys are automatically indexed by PostgreSQL
 
 ## Notes
